@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user account information and balance.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "name": { "type": "string", "description": "Full name" },
+        "age": { "type": "integer", "description": "User age (must be >= 18)" },
+        "phone": { "type": "string", "description": "Phone number" },
+        "govtId": { "type": "string", "description": "Government ID number" },
+        "balance": { "type": "number", "description": "Current paper trading balance" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Account creation timestamp" }
+      },
+      "required": ["uid", "name", "age", "phone", "govtId", "balance", "createdAt"]
+    },
+    "Trade": {
+      "title": "Trade",
+      "description": "Represents a single buy or sell transaction.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "symbol": { "type": "string" },
+        "type": { "type": "string", "enum": ["BUY", "SELL"] },
+        "quantity": { "type": "number" },
+        "price": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "stopLoss": { "type": "number" },
+        "takeProfit": { "type": "number" }
+      },
+      "required": ["id", "userId", "symbol", "type", "quantity", "price", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profiles"
+    },
+    "/trades/{tradeId}": {
+      "schema": "Trade",
+      "description": "All trading transactions"
+    }
+  }
+}

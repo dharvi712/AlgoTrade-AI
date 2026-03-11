@@ -1,0 +1,5 @@
+{
+  "name": "AlgoTrade AI Bot",
+  "description": "An algorithmic paper-trading bot with ML predictions, portfolio tracking, and automated trade suggestions.",
+  "requestFramePermissions": []
+}
